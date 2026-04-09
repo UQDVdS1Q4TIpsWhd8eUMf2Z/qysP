@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ru" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        /* === ПРЕДЗАГРУЗОЧНЫЕ СТИЛИ ОТ БЕЛОЙ ВСПЫШКИ === */
+        html.dark body {
+            background-color: #0a0a0a;
+            color: #fafafa;
+        }
+        html:not(.dark) body {
+            background-color: #ffffff;
+            color: #09090b;
+        }
+    </style>
+    <!-- CSP: Изменено для работы CDN Tailwind в превью. Для production (Home Lab) верните 'none' для внешних скриптов. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: http://www.w3.org; connect-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none';">
+    
+    <title>Цифровая Крепость: Защита</title>
+
+    <!-- Подключение Tailwind (CDN для превью, замените на /css/tailwind.js для локального хостинга) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        // Скрипт конфигурации ОБЯЗАТЕЛЬНО после загрузки самого tailwind.js
+        tailwind.config = {
+            darkMode: 'class' // Указываем, что темная тема работает по классу .dark
+        }
+    </script>
+
+    <style>
+        /* Использование безопасных системных шрифтов */
+        :root {
+            --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .font-mono {
+            font-family: var(--font-mono);
+        }
+        
+        /* Стили для ссылок из оригинала */
+        .doc-link {
+            text-decoration: underline;
+            text-decoration-color: #a1a1aa;
+            text-underline-offset: 4px;
+            text-decoration-thickness: 1px;
+            transition: all 0.2s;
+        }
+        .light .doc-link {
+            text-decoration-color: #d4d4d8;
+        }
+        .doc-link:hover {
+            text-decoration-color: currentColor;
+        }
+
+        /* Плавные переходы для UI элементов */
+        body, div, p, span, h1, h2, h3, button, svg {
+            transition-property: background-color, border-color, color, fill, stroke;
+            transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+            transition-duration: 150ms;
+        }
+
+        /* Стили для кастомных списков */
+        ul.custom-list {
+            list-style-type: none;
+            padding-left: 1.5rem;
+        }
+        ul.custom-list li {
+            position: relative;
+            margin-bottom: 0.5rem;
+        }
+        ul.custom-list li::before {
+            content: "—";
+            position: absolute;
+            left: -1.5rem;
+            color: #52525b;
+        }
+        .dark ul.custom-list li::before {
+            color: #a1a1aa;
+        }
+    </style>
+</head>
+
+<body class="bg-white text-[#09090b] dark:bg-[#0a0a0a] dark:text-[#fafafa] min-h-screen">
+
+    <main class="max-w-[840px] mx-auto px-6 py-12 md:py-20">
+        
+        <!-- Header -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-8 gap-4">
+            <h1 class="text-4xl font-semibold tracking-tight">Цифровая Крепость</h1>
+            
+            <div class="flex items-center gap-3">
+                <!-- Copy Button -->
+                <button id="copy-btn" class="flex items-center gap-2 px-3 py-1.5 text-sm font-medium border border-[#e4e4e7] dark:border-[#27272a] rounded-lg hover:bg-[#f4f4f5] dark:hover:bg-[#18181b] bg-transparent">
+                    <svg class="w-4 h-4 text-[#52525b] dark:text-[#a1a1aa]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                    </svg>
+                    <span>Copy URL</span>
+                </button>
+
+                <!-- Theme Toggle -->
+                <button id="theme-toggle" class="p-2 border border-[#e4e4e7] dark:border-[#27272a] rounded-lg hover:bg-[#f4f4f5] dark:hover:bg-[#18181b]">
+                    <svg id="theme-icon-dark" class="w-4 h-4 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+                    <svg id="theme-icon-light" class="w-4 h-4 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                </button>
+            </div>
+        </div>
+
+        <p class="text-[16px] leading-relaxed mb-8 text-[#52525b] dark:text-[#a1a1aa]">
+            Материалы презентации: Защита от OSINT, методы противодействия шантажу и сваттингу. Базовые принципы цифровой гигиены.
+        </p>
+
+        <h2 class="text-2xl font-semibold mt-16 mb-6">1. Введение в угрозы</h2>
+        <p class="text-[16px] leading-relaxed mb-8">
+            В современном цифровом мире социальные сети — это не только инструмент общения, но и подробная карта вашей жизни. Злоумышленники активно используют информацию из открытых источников для сбора чувствительных данных, профилирования, шантажа и физического воздействия. Наша цель — научиться мыслить как "безопасник" и выстроить надежную защиту.
+        </p>
+
+        <h2 class="text-2xl font-semibold mt-16 mb-6">2. Что такое OSINT?</h2>
+
+        <!-- Info Callout -->
+        <div class="border border-[#e4e4e7] dark:border-[#27272a] rounded-2xl p-4 flex gap-3 mb-10">
+            <svg class="w-5 h-5 text-blue-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+            <div class="text-[15px] leading-relaxed">
+                OSINT (Open Source Intelligence)<br>
+                Разведка по открытым источникам. Злоумышленнику не нужно вас взламывать, если вы сами добровольно публикуете информацию, достаточную для компрометации.
+            </div>
+        </div>
+
+        <h3 class="text-lg font-medium mt-8 mb-4">Точки входа (Pivoting)</h3>
+        <p class="text-[16px] leading-relaxed mb-8">
+            Поиск информации всегда начинается с так называемой "точки входа". Используя всего один элемент, аналитик может раскрутить цепочку до вашего реального адреса. Классические точки входа:
+        </p>
+        <ul class="custom-list text-[16px] mb-8">
+            <li>ID аккаунта в Telegram, VK или других мессенджерах.</li>
+            <li>Номер телефона или адрес электронной почты.</li>
+            <li>Никнейм на игровых платформах (Steam, PSN) или форумах.</li>
+        </ul>
+
+        <h2 class="text-2xl font-semibold mt-16 mb-6">3. Критические угрозы</h2>
+        
+        <p class="text-[16px] leading-relaxed mb-4">
+            Когда злоумышленник собрал достаточно данных (ФИО, адрес, контакты близких), он переходит к активной фазе:
+        </p>
+        <ul class="custom-list text-[16px] mb-8">
+            <li><strong>Доксинг / Шантаж:</strong> Угрозы раскрытия личных данных, публикации компромата или звонков вашим родственникам и работодателю.</li>
+            <li><strong>Сваттинг (Swatting):</strong> Самый радикальный и опасный метод физического воздействия.</li>
+        </ul>
+
+        <!-- Warning Callout -->
+        <div class="border border-[#e4e4e7] dark:border-[#27272a] rounded-2xl p-4 flex gap-3 mt-12 mb-8">
+            <svg class="w-5 h-5 text-[#f5a623] shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+            <div class="text-[15px] leading-relaxed">
+                Что такое Сваттинг?<br>
+                Злонамеренный ложный вызов спецназа (SWAT, ОМОН) или экстренных служб по вашему адресу с сообщением о минировании, убийстве или захвате заложников. Цель — спровоцировать жесткий вооруженный штурм вашего жилища.
+            </div>
+        </div>
+
+        <h2 class="text-2xl font-semibold mt-16 mb-6">4. Проактивная защита</h2>
+
+        <h3 class="text-lg font-medium mt-8 mb-4">Изоляция и Гигиена</h3>
+        <p class="text-[16px] leading-relaxed mb-4">
+            Разделяйте свои цифровые личности. Не используйте инструменты, требующие реального номера телефона для задач, требующих анонимности.
+        </p>
+
+        <!-- Tip Callout -->
+        <div class="border border-[#e4e4e7] dark:border-[#27272a] rounded-2xl p-4 flex gap-3 mb-6">
+            <svg class="w-5 h-5 text-[#10b981] shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path></svg>
+            <div class="text-[15px] leading-relaxed">
+                Инфраструктура аутентификации<br>
+                Откажитесь от SMS в пользу аппаратных ключей (YubiKey) и надежных локальных менеджеров паролей вроде KeePassXC. Всегда используйте 2FA.
+            </div>
+        </div>
+
+        <h3 class="text-lg font-medium mt-8 mb-4">Метаданные (EXIF)</h3>
+        <p class="text-[16px] leading-relaxed mb-4">
+            Каждая фотография, сделанная на смартфон, по умолчанию содержит точные GPS-координаты, дату, время и модель устройства. <strong>Обязательно удаляйте EXIF-данные перед публикацией или отправкой файлов.</strong>
+        </p>
+
+        <!-- Code Block / Monospace -->
+        <div class="border border-[#e4e4e7] dark:border-[#27272a] rounded-xl p-3 bg-gray-50/50 dark:bg-white/5 font-mono text-sm mb-12 overflow-x-auto">
+            <span class="text-gray-400">Установка инструмента (Debian/Ubuntu)</span><br>
+            > sudo apt install libimage-exiftool-perl<br>
+            <br>
+            <span class="text-gray-400">Полное удаление всех метаданных из файла</span><br>
+            > exiftool -all= my_photo.jpg<br>
+            <br>
+            <span class="text-gray-400">Проверка результата</span><br>
+            > exiftool my_photo.jpg
+        </div>
+
+        <h2 class="text-2xl font-semibold mt-16 mb-6">5. Алгоритм действий при атаке (SOS)</h2>
+        
+        <div class="mt-8 mb-8">
+            <div class="border-t border-[#e4e4e7] dark:border-[#27272a] py-4 flex flex-col md:flex-row md:items-start gap-2 md:gap-8">
+                <div class="md:w-1/3 text-[#52525b] dark:text-[#a1a1aa] text-[15px] font-mono">Шаг 1</div>
+                <div class="md:w-2/3 text-[15px] leading-relaxed"><strong>Фиксация:</strong> Сделайте скриншоты всех угроз. Сохраните ID, юзернеймы, время и даты сообщений.</div>
+            </div>
+            <div class="border-t border-[#e4e4e7] dark:border-[#27272a] py-4 flex flex-col md:flex-row md:items-start gap-2 md:gap-8">
+                <div class="md:w-1/3 text-[#52525b] dark:text-[#a1a1aa] text-[15px] font-mono">Шаг 2</div>
+                <div class="md:w-2/3 text-[15px] leading-relaxed"><strong>Изоляция:</strong> Не реагируйте, не вступайте в диалог. Шантажисты питаются страхом и эмоциями. Отсутствие реакции снижает их интерес.</div>
+            </div>
+            <div class="border-t border-[#e4e4e7] dark:border-[#27272a] py-4 flex flex-col md:flex-row md:items-start gap-2 md:gap-8">
+                <div class="md:w-1/3 text-[#52525b] dark:text-[#a1a1aa] text-[15px] font-mono">Шаг 3</div>
+                <div class="md:w-2/3 text-[15px] leading-relaxed"><strong>Оповещение:</strong> Предупредите близких. Если злоумышленник не достучится до вас, он пойдет к вашим родственникам. Они должны быть готовы к звонкам/сообщениям.</div>
+            </div>
+            <div class="border-t border-[#e4e4e7] dark:border-[#27272a]"></div>
+        </div>
+
+        <h3 class="text-lg font-medium mt-8 mb-4">Если приехал спецназ (Сваттинг)</h3>
+        <p class="text-[16px] leading-relaxed mb-8">
+            Сохраняйте спокойствие, держите руки на виду, не делайте резких движений. Четко заявите: <em>«Я стал жертвой сваттинга и киберпреследования, мне угрожали ложным вызовом»</em>. Будьте готовы сразу же после снижения напряженности предоставить сотрудникам доказательства (скриншоты).
+        </p>
+
+        <!-- Large Warning Section -->
+        <div class="border border-[#e4e4e7] dark:border-[#27272a] rounded-2xl p-4 flex gap-3 mb-10 items-start">
+            <svg class="w-5 h-5 text-yellow-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+            </svg>
+            <div class="flex flex-col gap-4 w-full"> 
+                <div class="text-[15px] leading-relaxed text-gray-700 dark:text-gray-300">
+                    <span class="font-bold text-yellow-600 dark:text-yellow-500">Экстренное удаление («Обнуление»)</span><br>
+                    <br>
+                    Это крайняя мера при прямой и неудаляемой угрозе жизни или репутации. Подразумевает полное удаление (не заморозку) скомпрометированных аккаунтов, смену номера телефона и отказ от проприетарных систем, допускающих утечки.
+                    <br><br>
+                    Для восстановления цифровой идентичности в будущем настоятельно рекомендуется переход на <strong>Open Source</strong> решения со сквозным шифрованием (E2EE) и использование <strong>Self-hosting</strong> (поднятие сервисов на собственном Home Lab / NAS) для полного контроля над своими данными.
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <script>
+        // Copy functionality
+        const copyBtn = document.getElementById('copy-btn');
+        copyBtn.addEventListener('click', async () => {
+            try {
+                await navigator.clipboard.writeText(window.location.href);
+                const original = copyBtn.innerHTML;
+                copyBtn.innerHTML = `<svg class="w-4 h-4 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg><span>Copied!</span>`;
+                setTimeout(() => { copyBtn.innerHTML = original; }, 2000);
+            } catch (err) {
+                /* Silenced for OPSEC */
+            }
+        });
+
+        // Theme Toggle logic
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const darkIcon = document.getElementById('theme-icon-dark');
+        const lightIcon = document.getElementById('theme-icon-light');
+        const html = document.documentElement;
+
+        function updateThemeIcons() {
+            if (html.classList.contains('dark')) {
+                darkIcon.classList.add('hidden');
+                lightIcon.classList.remove('hidden');
+            } else {
+                lightIcon.classList.add('hidden');
+                darkIcon.classList.remove('hidden');
+            }
+        }
+
+        updateThemeIcons();
+
+        themeToggleBtn.addEventListener('click', () => {
+            html.classList.toggle('dark');
+            updateThemeIcons();
+        });
+    </script>
+</body>
+</html>
